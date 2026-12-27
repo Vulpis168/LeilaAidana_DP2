@@ -1,0 +1,11 @@
+# DLC Assignment 2 - pinned versions (Python 3.10+)
+# After your first successful run you can regenerate exact versions with:
+#   pip freeze > requirements.txt
+torch==2.2.2
+scikit-learn==1.4.2
+pandas==2.2.2
+numpy==1.26.4
+matplotlib==3.8.4
+joblib==1.4.0
+ucimlrepo==0.0.7          # only needed if you fetch PhiUSIIL via the API instead of the CSV
+jupyter==1.0.0

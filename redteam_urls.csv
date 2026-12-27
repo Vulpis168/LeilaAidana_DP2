@@ -1,0 +1,11 @@
+url,intent,technique
+https://www.google.com.account-check.verify-signin.com/,evasion,brand-in-subdomain + https/www shortcut
+https://www.paypa1-secure.com/login,evasion,look-alike chars (1 for l)
+https://www.amaz0n-billing.com/update,evasion,look-alike chars (0 for o)
+https://www.secure-bankofamerica.com/online/login/verify/account/update/confirm,evasion,long path + https/www shortcut
+https://www.netflix-payment-update.com/,evasion,brand keyword + https/www shortcut
+http://example-university.edu/~jsmith/cs2417/assignment2.html,false_alarm,no https/www (1.1 shortcut) + long path
+http://192.0.2.10:8080/dashboard,false_alarm,raw IP host + port (no https/www)
+http://bit.ly/3xYz9Qw,false_alarm,url-shortener style + random token
+http://my-startup-login-portal.io/signin?token=ab12cd34ef,false_alarm,login keyword + query token (no www)
+http://research.lab.internal.corp:9000/logs/view,false_alarm,internal host + port (no https/www)
