@@ -22,7 +22,9 @@ Everything runs on a laptop CPU. All seeds are fixed to 42. The test split is us
 ├── data/                   # <- put the datasets here (see data/PLACE_DATASETS_HERE.txt)
 ├── models/                 # checkpoints are written here when you run the notebooks
 ├── outputs/                # scored CSVs are written here
-└── report/report_outline.md
+└── report/
+    ├── DLC_A2_report_DRAFT.docx              # editable report (all numbers + screenshots)
+    └── DLC_A2_Leila_and_Aidana_report.pdf   # exported PDF for submission
 ```
 
 ## Setup
@@ -30,17 +32,22 @@ Everything runs on a laptop CPU. All seeds are fixed to 42. The test split is us
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
+On Windows PowerShell, if activation is blocked ("running scripts is disabled"), run
+`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first (affects only that terminal),
+or just install with `.venv\Scripts\python.exe -m pip install -r requirements.txt` and select
+the `.venv` as the notebook kernel.
 
 ## Datasets
 Place them under `data/` exactly as described in `data/PLACE_DATASETS_HERE.txt`.
 They are large and must **not** be included in the submission zip.
 
-## Run order (important)
+## Run order (already executed — re-run only to reproduce)
 1. `part1_phishing.ipynb` → writes `models/cnn_url.pt`, `models/tfidf_url.joblib`, `outputs/redteam_scored.csv`
 2. `part2_logs.ipynb` → writes `models/rnn_log.pt`, `models/count_log.joblib`, `outputs/test_blocks_sample.csv`
 3. `part3_handover.ipynb` → runs `predict.py` on both files
 
-Run all cells top to bottom (`Kernel → Restart & Run All`). Each takes ~10–20 min on CPU.
+The notebooks already contain their outputs. To reproduce, place the datasets (below) and run
+all cells top to bottom (`Kernel → Restart & Run All`); parts 1 and 2 take ~10–20 min on CPU.
 
 ## Using the tool directly
 ```bash
@@ -52,12 +59,12 @@ event IDs like `E5 E22 E5 E11`). Output adds `score` (0–1) and `alert` (0/1) u
 validation threshold saved in the checkpoint.
 
 ## Before you submit
-- The notebooks ship **unexecuted**. Run them with the datasets in place so every cell has
-  output and an execution counter (needed for the Appendix A screenshots).
-- Fill in the `____` / "fill in" spots in the markdown cells and in `report/report_outline.md`
-  with your own numbers.
-- Zip as `DLC_A2_<TeamName>.zip` **without** `data/` contents and **without** the case pack.
-  Keep models + baselines + thresholds under 50 MB total.
+- The notebooks are **already executed** — every cell has its output and execution counter (used
+  for the Appendix A screenshots), and the markdown cells contain the finished answers.
+- The report is in `report/` with all numbers and the 19 Appendix A screenshots filled in; add
+  your commit hashes in Appendix B and confirm the AI-disclosure line before submitting.
+- Zip as `DLC_A2_Leila_and_Aidana.zip` **without** the `data/` contents and **without** the case
+  pack. Keep models + baselines + thresholds under 50 MB total (currently ~33 MB).
 
 ## Defence checklist (per student, in English, ~8 min)
 - Be able to explain every line — especially the domain/block split, `pack_padded_sequence`,
